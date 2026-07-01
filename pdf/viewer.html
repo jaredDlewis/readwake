@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReadWake PDF</title>
+    <link rel="stylesheet" href="viewer.css" />
+    <!-- ReadWake caret/pill styles (shared with the normal-page content script) -->
+    <link rel="stylesheet" href="../content.css" />
+  </head>
+  <body>
+    <!-- .readwake-ui keeps this bar's text out of the word tracker -->
+    <div class="rw-bar readwake-ui">
+      <span class="rw-brand"><span class="rw-mark"></span>ReadWake</span>
+      <span class="rw-hint">
+        Click where you start · <kbd>→</kbd> word · <kbd>↓</kbd> line · <kbd>Esc</kbd> pause
+      </span>
+      <span class="rw-spacer"></span>
+      <span class="rw-status" id="rw-status"></span>
+      <button class="rw-toggle" id="rw-toggle">Reading: OFF</button>
+      <button class="rw-exit" id="rw-exit" title="Return to the normal PDF view">Exit</button>
+    </div>
+
+    <div id="pages"></div>
+
+    <!-- pdf.js, then ReadWake core (defines window.__readwake), then the viewer -->
+    <script src="pdf.min.js"></script>
+    <script src="../content.js"></script>
+    <script src="viewer.js"></script>
+  </body>
+</html>

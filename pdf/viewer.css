@@ -1,0 +1,174 @@
+/* ReadWake PDF viewer layout. The .textLayer rules are a trimmed copy of
+   pdf.js's, with two deliberate changes: no `opacity` (so our underline isn't
+   dimmed) and the text stays transparent (the glyphs are painted on the canvas
+   below; the text layer exists only to be clicked, selected, and underlined). */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #525659;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Header bar — marked .readwake-ui so its text is excluded from word tracking. */
+.rw-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.94);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  -webkit-font-smoothing: antialiased;
+}
+
+.rw-bar .rw-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.rw-bar .rw-mark {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background: #0f766e;
+  box-shadow: inset 0 -4px 0 #f59e0b;
+}
+
+.rw-bar .rw-hint {
+  font-size: 12px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rw-bar .rw-hint kbd {
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #e2e8f0;
+  background: #273449;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 4px;
+}
+
+.rw-bar .rw-spacer { flex: 1; }
+
+.rw-toggle {
+  flex: 0 0 auto;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: #273449;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.rw-toggle.on {
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+.rw-exit {
+  flex: 0 0 auto;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fca5a5;
+  background: transparent;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.rw-exit:hover {
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.rw-status {
+  font-size: 12px;
+  color: #94a3b8;
+  min-width: 90px;
+  text-align: right;
+}
+
+/* Pages */
+#pages {
+  padding: 70px 16px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.rw-page {
+  position: relative;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.rw-canvas {
+  display: block;
+}
+
+.rw-error {
+  max-width: 620px;
+  margin: 90px auto;
+  padding: 22px 24px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.rw-error h2 { margin: 0 0 8px; font-size: 15px; color: #fca5a5; }
+.rw-error code {
+  display: block;
+  margin: 10px 0;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  word-break: break-all;
+  background: #0b1220;
+  border-radius: 6px;
+  color: #cbd5e1;
+}
+
+/* ---- text layer (trimmed from pdf.js, no opacity) ---- */
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  text-align: initial;
+  transform-origin: 0 0;
+  z-index: 2;
+}
+
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.textLayer span.markedContent {
+  top: 0;
+  height: 0;
+}

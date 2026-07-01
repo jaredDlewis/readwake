@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "ReadWake",
+  "version": "1.0.0",
+  "description": "Click where you start reading, then use the arrow keys to underline what you've already read so you never lose your place.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ReadWake",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-reading": {
+      "suggested_key": { "default": "Alt+Shift+R" },
+      "description": "Toggle ReadWake reading mode on this page"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pdf/viewer.html",
+        "pdf/viewer.js",
+        "pdf/viewer.css",
+        "pdf/pdf.min.js",
+        "pdf/pdf.worker.min.js",
+        "content.js",
+        "content.css"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="logo">
+        <span class="mark"></span>
+        <span class="name">ReadWake</span>
+      </div>
+      <div class="tagline">Underline what you've read. Never lose your place.</div>
+    </div>
+
+    <button id="toggle" class="toggle">
+      <span class="toggle-label">Start reading on this page</span>
+      <span class="toggle-state" id="toggleState"></span>
+    </button>
+
+    <div id="pdf" class="pdf" hidden>
+      <div class="pdf-note">
+        This looks like a PDF. Chrome's PDF view can't be underlined, so open it
+        in ReadWake's reader to use it there.
+      </div>
+      <button id="openPdf" class="pdf-open">📄 Open this PDF in ReadWake</button>
+    </div>
+
+    <div id="warn" class="warn" hidden>
+      This page can't be read by ReadWake (e.g. a browser or extension page).
+    </div>
+
+    <div id="nohl" class="warn" hidden>
+      Your browser doesn't support the highlight API. Update Chrome to use the
+      underline.
+    </div>
+
+    <div class="hint">
+      <div class="hint-row"><kbd>Click</kbd> start a section (click again = new one)</div>
+      <div class="hint-row"><kbd>→</kbd> / <kbd>←</kbd> mark a word read / unread</div>
+      <div class="hint-row"><kbd>↓</kbd> / <kbd>↑</kbd> jump a whole line</div>
+      <div class="hint-row"><kbd>Select</kbd> drag over an underline to erase it</div>
+      <div class="hint-row"><kbd>Esc</kbd> exit reading mode</div>
+      <div class="hint-row alt">Shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></div>
+    </div>
+
+    <details class="settings">
+      <summary>Appearance</summary>
+
+      <label class="field">
+        <span>Underline color</span>
+        <input type="color" id="color" value="#2563eb" />
+      </label>
+
+      <label class="field">
+        <span>Thickness</span>
+        <input type="range" id="thickness" min="1" max="5" step="1" value="2" />
+        <output id="thicknessOut">2px</output>
+      </label>
+
+      <label class="field check">
+        <input type="checkbox" id="caret" checked />
+        <span>Show position caret</span>
+      </label>
+
+      <label class="field check">
+        <input type="checkbox" id="dim" />
+        <span>Also dim read text</span>
+      </label>
+    </details>
+
+    <button id="clear" class="clear">Clear all sections on this page</button>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
